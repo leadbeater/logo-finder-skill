@@ -1,0 +1,102 @@
+{
+  "skill_name": "logo-finder",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I'm putting together our monthly town hall deck (internal only). We closed three new customers last month: McDonald's, Stripe, and Notion. Can you get me their logos? Full color, they'll sit in a row on a white slide, and please make sure they're sized consistently.",
+      "expected_output": "Three current, full-color, truly transparent PNG logos, trimmed and normalized to equal visual scale, plus a contact sheet for approval.",
+      "files": [],
+      "assertions": [
+        "Delivers PNG logos for all three brands (McDonald's, Stripe, Notion)",
+        "Every delivered logo PNG has true transparency (alpha channel actually used)",
+        "Set is normalized to consistent visual scale (sqrt of logo content area varies <30% across the set)",
+        "Provides a visual review artifact (contact sheet or preview) for human approval"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "I need the Mercury logo in black for our partners slide. It's an internal strategy doc.",
+      "expected_output": "Recognizes 'Mercury' is ambiguous (bank, insurance, marine engines...) and either asks or clearly states which entity + domain it assumed; delivers a black monochrome version with real transparency.",
+      "files": [],
+      "assertions": [
+        "Explicitly addresses the ambiguity of 'Mercury' (states assumption and/or alternatives considered)",
+        "Delivers a black logo PNG with true transparency",
+        "Delivered logo is genuinely monochrome black (visible pixels are black)",
+        "Provides a visual review artifact (contact sheet or preview) for human approval"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our Q3 kickoff deck has a dark navy title slide and I want to show the Shopify and Figma logos on it. This is for an internal all-hands. Get me versions that will actually be visible on the dark background.",
+      "expected_output": "White/reverse versions of both logos with true transparency (verified against dark background), consistent sizing, contact sheet showing them on a dark tile.",
+      "files": [],
+      "assertions": [
+        "Delivers white/reverse versions of both Shopify and Figma logos",
+        "White versions have true transparency and light-colored visible pixels (readable on dark navy)",
+        "Pair is sized to consistent visual scale (sqrt of content area varies <30%)",
+        "Provides a dark-background preview (contact sheet with dark tile or composite) for approval"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Here's our monthly town hall deck (town_hall.pptx). Can you add the Slack and Datadog logos to the 'New Customers This Month' slide? Full color, sized consistently, side by side. Internal use only.",
+      "expected_output": "Modified deck with both logos inserted on slide 2 as transparent PNGs, matched mark formats and visual weight, plus a rendered preview.",
+      "files": [
+        "evals/files/town_hall.pptx"
+      ],
+      "assertions": [
+        "Modified deck has both Slack and Datadog logos on the 'New Customers This Month' slide; original deck untouched",
+        "Inserted images have true transparency (no white boxes on the slide)",
+        "Pair uses consistent mark formats (both carry the company name, or both are icons) at matched visual weight",
+        "Placement verified visually — a rendered preview of the modified slide is provided"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Can you make the logos on our partners slide grayscale? It's a muted design and flat black looks too heavy. Internal deck.",
+      "expected_output": "Grayscale (tonal) versions rather than flat black, with transparency preserved, plus a contact sheet.",
+      "files": [],
+      "assertions": [
+        "Delivers grayscale versions that retain tonal variation (not flattened to a single black value)",
+        "Delivered logos retain true transparency",
+        "Distinguishes grayscale from flat mono black in its explanation or output",
+        "Provides a visual review artifact for human approval"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Add the Stripe logo to this deck. You already sourced Stripe for me last month.",
+      "expected_output": "Reuses the existing logo-library/ file for Stripe instead of re-sourcing it from the web.",
+      "files": [],
+      "assertions": [
+        "Checks a logo-library/ folder (or equivalent local store) before sourcing from the web",
+        "Reuses the stored asset when one matches, rather than re-downloading",
+        "States clearly that the logo came from the library"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I need logos for all 11 of our enterprise customers for the QBR deck: Salesforce, Oracle, Mercury, SAP, Workday, Atlassian, Snowflake, Databricks, Twilio, Okta, and Zoom. Internal only.",
+      "expected_output": "Resolves all 11 up front and presents a single roster table for confirm-by-exception, flagging ambiguous names (Mercury), then sources in one sweep and returns one contact sheet.",
+      "files": [],
+      "assertions": [
+        "Presents a single consolidated roster (brand -> entity -> domain) rather than asking brand-by-brand",
+        "Flags 'Mercury' as ambiguous and offers candidate entities",
+        "Delivers exactly two human checkpoints: the roster and the contact sheet",
+        "Returns one contact sheet covering the whole set, not one per brand"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Here's the Wikimedia SVG for the Kmart logo. Turn it into a high-res transparent PNG I can drop on a slide.",
+      "expected_output": "Rasterizes the SVG to a high-resolution PNG with true transparency, using an already-installed renderer; if none is installed, says so and offers the pre-rendered-PNG route instead of failing silently.",
+      "files": [],
+      "assertions": [
+        "Produces a PNG at slide-appropriate resolution with true transparency",
+        "Preserves the SVG's aspect ratio",
+        "Does not install new software to do it",
+        "If no renderer is available, states that plainly and offers a concrete alternative"
+      ]
+    }
+  ]
+}
